@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/imagens/Shoebenchrunning.png">
+  <meta name="theme-color" content="#11123d">
+  <title>COFFEEFREE CAFETERIA</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topo">
+      <div class="marca">
+        <img src="imagens/MovieFreeBrothers.png" alt="Logo MovieFree Brothers" class="logo" onerror="this.hidden=true">
+        <div class="marca-texto">
+          <h1>COFFEEFREE CAFETERIA</h1>
+          <p class="frase">"E se você não quiser pegar um café grátis, então morra."</p>
+        </div>
+      </div>
+      <button class="botao-carrinho" id="abrir-carrinho" type="button" aria-label="Abrir carrinho">
+        <img src="imagens/carrinhoPixel.png" alt="" onerror="this.hidden=true">
+        <span>COMPRAR</span>
+        <b id="contador-carrinho">0</b>
+      </button>
+    </header>
+
+    <main>
+      <section class="introducao">
+        <div>
+          <p class="eyebrow">SELECIONE SEU ITEM</p>
+          <h2>Escolha sua próxima aventura.</h2>
+          <p>Produtos especiais direto do universo COFFEEFREE. Clique em “Trocar forma” para revelar a outra aparência do item.</p>
+        </div>
+        <div class="status-pixel"><span class="status-led"></span> SISTEMA ONLINE</div>
+      </section>
+
+      <section class="vitrine" id="vitrine" aria-label="Produtos da cafeteria"></section>
+    </main>
+
+    <footer>
+      <span>© COFFEEFREE CAFETERIA (Os direitos FORAM reservados!)</span>
+      <span>FEITO POR P40D34LH0 • BOM APETITE!</span>
+    </footer>
+  </div>
+
+  <div class="painel-fundo" id="painel-fundo" hidden></div>
+  <aside class="painel-carrinho" id="painel-carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="painel-topo">
+      <div><p class="eyebrow">INVENTÁRIO</p><h2>Seu carrinho</h2></div>
+      <button class="fechar" id="fechar-carrinho" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div id="itens-carrinho" class="itens-carrinho"></div>
+    <div class="resumo">
+      <div class="linha-total"><span>TOTAL</span><strong id="total-carrinho">R$ 0,00</strong></div>
+      <button class="botao-principal" id="ir-pagamento" type="button">FINALIZAR PEDIDO</button>
+      <button class="botao-secundario" id="limpar-carrinho" type="button">ESVAZIAR CARRINHO</button>
+    </div>
+  </aside>
+
+  <section class="modal-fundo" id="modal-pagamento" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-pagamento">
+      <button class="fechar modal-fechar" id="fechar-pagamento" type="button" aria-label="Fechar">×</button>
+      <p class="eyebrow">ÚLTIMA ETAPA</p>
+      <h2 id="titulo-pagamento">Confirmar pedido</h2>
+      <form id="form-pedido">
+        <label for="nome-cliente">Nome do cliente</label>
+        <input id="nome-cliente" name="nome" type="text" placeholder="Digite seu nome" minlength="2" maxlength="50" required>
+        <label for="pagamento">Forma de pagamento</label>
+        <select id="pagamento" name="pagamento" required>
+          <option value="">Selecione uma opção</option>
+          <option>Pix</option>
+          <option>Cartão de crédito</option>
+          <option>Cartão de débito</option>
+          <option>Dinheiro</option>
+        </select>
+        <div class="checkout-total"><span>Valor do pedido</span><strong id="total-checkout">R$ 0,00</strong></div>
+        <p class="aviso-form">Confira os itens e os dados antes de confirmar.</p>
+        <button class="botao-principal" type="submit">CONFIRMAR COMPRA</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="codigo.js"></script>
+</body>
+</html>
